@@ -1,0 +1,27 @@
+import mensajeros.*
+import metodoDeTransporte.*
+
+describe "Tests del mensajero Roberto" {
+
+  test "roberto puede llevar un paquete con un acoplado si el peso total es menor o igual a 1000" {
+    paqueteSinImportancia.pagarElPaquete()
+    roberto.cambiarPesoDeRoberto(90)
+    camion.cambiarAcoplados(1) // Cambia a 1 acoplado
+
+
+    assert.that(roberto.vehiculoActual() == camion.transporte())
+    assert.that(roberto.pesoPropio() == 90)
+    assert.that(roberto.puedeLlevarConCamion(paqueteSinImportancia, camion.acoplados()))
+    assert.that(roberto.puedeLlamar())
+  }
+}
+
+describe "Tests del mensajero Neo" {
+  
+  test "neo puede llevar un paquete si tiene credito y el peso es 0" {
+    neo.cambiarCreditoDeNeo(20)
+    paqueteSinImportancia.noPagarElPaquete()
+
+    assert.that(neo.tieneCreditoYPuedeLlevarPaquete(paqueteSinImportancia))
+  }
+}

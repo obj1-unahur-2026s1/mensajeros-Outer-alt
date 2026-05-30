@@ -1,7 +1,7 @@
 
 object puenteDeBrooklyn {
     method  dejarPasarSiPesaMasDe1000Kg(){
-
+        
     }
 
 }
