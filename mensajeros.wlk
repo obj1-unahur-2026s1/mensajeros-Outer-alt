@@ -1,13 +1,14 @@
 import metodoDeTransporte.*
+import destinos.*
 
 object roberto {
-    var vehiculoActual = camion.transporte()
+    var vehiculoActual = camion
     var pesoDeRoberto = 0
 
     method vehiculoActual() = vehiculoActual
     method pesoPropio() = pesoDeRoberto
     method puedeLlamar() = true
-    method pesoDelVehiculo() = self.pesoPropio() * vehiculoActual.peso()
+    method pesoDelVehiculo() = pesoDeRoberto * vehiculoActual.peso()
 
 
     method cambiarPesoDeRoberto(nuevoPeso){
@@ -16,29 +17,23 @@ object roberto {
 
 
     method puedeLlevarPaquete(unPaquete){
-        return self.puedeLlamar() && (unPaquete.peso() + self.pesoDelVehiculo() <= 1000) && unPaquete.estaPagoElPaquete()
+        return self.puedeLlamar() && ((unPaquete.peso() + self.pesoDelVehiculo()) <= 1000) && unPaquete.pagoDelPaquete()
     }
 
     method puedeLlevarConCamion(unPaquete, unAcoplado){
         return self.puedeLlamar() && (unPaquete.peso() + unAcoplado * camion.pesoDeAcoplado() <= 1000)
     }
 
-    method cambiarMetodoDeTransporte(){
-        if (vehiculoActual == bicicleta.transporte()){
-            vehiculoActual = camion.transporte()
-        } else if (vehiculoActual == camion.transporte()){
-            vehiculoActual = bicicleta.transporte()
-        }
+    method cambiarMetodoDeTransporte(nuevoVehiculo){
+        vehiculoActual = nuevoVehiculo
     }
 
-//Retorna el peso del paquete actual segun metodo de transporte utilizado por Roberto.
+/*Retorna el peso del paquete actual segun metodo de transporte utilizado por Roberto*/
+
     method pesoSegunMetodoDeTransporte(){
-        return if (vehiculoActual == bicicleta.transporte()){
-            self.pesoPropio() + bicicleta.peso()
-        } else if (vehiculoActual == camion.transporte()){
-            self.pesoPropio() + camion.peso()
-        }
+        return self.pesoPropio() + vehiculoActual.peso()
     }
+
 }
 
 object chuckNorris {
@@ -83,21 +78,4 @@ object neo {
 
 }
 
-object paqueteSinImportancia {
-    var pagoDelPaquete = true
-    method peso() = 10
 
-    
-    //Cambia el estado del pago del paquete a verdadero"
-    method pagarElPaquete(){
-        pagoDelPaquete = true
-    } 
-
-    //cambia el estado del pago del paquete a falso"
-    method noPagarElPaquete(){
-        pagoDelPaquete = false
-    }
-}
-
-
-object nada{}

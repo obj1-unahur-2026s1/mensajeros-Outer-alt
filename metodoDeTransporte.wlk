@@ -6,12 +6,13 @@ object bicicleta {
 
 object camion {
     var acoplados = 2
+    var pesoDeAcoplado = 500
     method transporte() = "camion"
-    method pesoDeAcoplado() = 500 
+    method pesoDeAcoplado() = pesoDeAcoplado 
 
     method cambiarAcoplados(nuevosAcoplados){
         acoplados = nuevosAcoplados
     } 
     method acoplados() = acoplados
-    method peso() = self.pesoDeAcoplado() * acoplados
+    method peso() = pesoDeAcoplado * acoplados
 }
