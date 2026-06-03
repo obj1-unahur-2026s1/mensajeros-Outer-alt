@@ -1,18 +1,9 @@
-
 object puenteDeBrooklyn {
-    method  dejarPasarSiPesaMasDe1000Kg(unMensajero){
-        if (unMensajero.pesoSegunMetodoDeTransporte() > 1000){
-            unMensajero.puedeLlevarPaquete(unMensajero)
-        }
-    }
-
+    // El puente de Brooklyn deja pasar a un mensajero si su peso es menor o igual a 1000
+    method dejaPasar(unMensajero) = unMensajero.peso() <= 1000
 }
 
 object laMatrix {
-    method dejarPasarSiHacenUnaLlamada(unMensajero){
-        if (unMensajero.puedeLlamar()){
-            unMensajero.puedeLlevarPaquete(unMensajero)
-        }
-    }
+    // La Matrix deja pasar a un mensajero si puede llamar
+    method dejaPasar(unMensajero) = unMensajero.puedeLlamar()
 }
-

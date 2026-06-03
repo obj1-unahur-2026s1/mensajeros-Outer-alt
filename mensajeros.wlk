@@ -1,81 +1,36 @@
 import metodoDeTransporte.*
-import destinos.*
+
 
 object roberto {
-    var vehiculoActual = camion
-    var pesoDeRoberto = 0
+    var property vehiculoActual = camion
+    var property pesoPropio = 90
+    
+    // El peso total de roberto es la suma de su peso propio y el peso del vehículo actual
+    method peso() = pesoPropio + vehiculoActual.peso()
 
-    method vehiculoActual() = vehiculoActual
-    method pesoPropio() = pesoDeRoberto
-    method puedeLlamar() = true
-    method pesoDelVehiculo() = pesoDeRoberto * vehiculoActual.peso()
-
-
-    method cambiarPesoDeRoberto(nuevoPeso){
-        pesoDeRoberto = nuevoPeso
-    }
-
-
-    method puedeLlevarPaquete(unPaquete){
-        return self.puedeLlamar() && ((unPaquete.peso() + self.pesoDelVehiculo()) <= 1000) && unPaquete.pagoDelPaquete()
-    }
-
-    method puedeLlevarConCamion(unPaquete, unAcoplado){
-        return self.puedeLlamar() && (unPaquete.peso() + unAcoplado * camion.pesoDeAcoplado() <= 1000)
-    }
-
-    method cambiarMetodoDeTransporte(nuevoVehiculo){
-        vehiculoActual = nuevoVehiculo
-    }
-
-/*Retorna el peso del paquete actual segun metodo de transporte utilizado por Roberto*/
-
-    method pesoSegunMetodoDeTransporte(){
-        return self.pesoPropio() + vehiculoActual.peso()
-    }
+    //No puede llamar a nadie
+    method puedeLlamar() = false 
 
 }
 
-object chuckNorris {
-    var pesoDeChuckNorris = 80
 
-    method pesoPropio() = pesoDeChuckNorris
+object chuckNorris {
+    method peso() = 80
+
+    // Chuck Norris puede llamar a cualquiera, incluso a sí mismo
     method puedeLlamar() = true
-    method puedeLlevarPaquete(unPaquete){
-        return self.puedeLlamar() && unPaquete.peso() <= 1000
-    }
+    
 }
 
 object neo {
-    method pesoPropio() = 0
-    var creditoDeNeo = 0
+    var property creditoDeNeo = 20
 
-    //-Creditos-//
-    
-    //Comprueba si neo tiene credito
+    // Neo puede volar asi que no lleva nada de peso
+    method peso() = 0
+
+    // tiene credito si su crédito es mayor a 0, y puede llamar si tiene crédito
     method tieneCredito() = creditoDeNeo > 0
-
-    //Cambia el credito de neo segun el parametro a colocar
-    method cambiarCreditoDeNeo(nuevoCredito){
-        creditoDeNeo = nuevoCredito
-    }
-
-    /*Comprueba si neo tiene credito con una combinación de funciones "tieneCredito y puede llevar el paquete" 
-    que devuelve un booleano.
-    */
-    method tieneCreditoYPuedeLlevarPaquete(unPaquete){
-        return self.tieneCredito() && self.puedeLlevarPaquete(unPaquete)
-    }
-    //-----------------------------------------------------------//
-
-
-
-    //Comprueba si el peso de neo es 0 para determinar si vuela"
-    method puedeLlevarPaquete(unPaquete){
-        return self.pesoPropio() == 0
-    }
-    //-----------------------------------------------------------//
-
+    method puedeLlamar() = self.tieneCredito()
 }
 
 

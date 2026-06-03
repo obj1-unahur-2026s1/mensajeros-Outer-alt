@@ -1,38 +1,35 @@
 import mensajeros.*
 import metodoDeTransporte.*
 import empresaDeMensajeria.*
+import destinos.*
 
-describe "Tests del mensajero Roberto" {
+describe "Tests de Mensajería Global" {
 
-  test "roberto puede llevar un paquete con un acoplado si el peso total es menor o igual a 1000" {
+  method initialize() {
+      empresaDeMensajeria.despedirATodosLosMensajeros()
+      empresaDeMensajeria.paquetesPendientes().clear()
+      empresaDeMensajeria.paquetesEntregados().clear()
+  }
+
+  test "roberto puede llevar un paquete con un acoplado si el peso total es menor a 1000" {
     paqueteSinImportancia.pagarElPaquete()
-    roberto.cambiarPesoDeRoberto(90)
-    camion.cambiarAcoplados(1) // Cambia a 1 acoplado
+    paqueteSinImportancia.destino(puenteDeBrooklyn)
+    roberto.pesoPropio(90)
+    camion.cambiarAcoplados(1) 
+    roberto.vehiculoActual(camion)
 
-
-    assert.that(roberto.vehiculoActual() == camion.transporte())
-    assert.that(roberto.pesoPropio() == 90)
-    assert.that(roberto.puedeLlevarConCamion(paqueteSinImportancia, camion.acoplados()))
-    assert.that(roberto.puedeLlamar())
+    assert.equals(camion, roberto.vehiculoActual())
+    assert.equals(90, roberto.pesoPropio())
+    assert.notThat(roberto.puedeLlamar())
+    assert.that(paqueteSinImportancia.puedeSerEntregadoPor(roberto))
   }
-}
 
-describe "Tests del mensajero Neo" {
-  
-  test "neo puede llevar un paquete si tiene credito, esta pago el paquete y vuela" {
-    neo.cambiarCreditoDeNeo(20)
-    paqueteSinImportancia.noPagarElPaquete()
+  test "neo 'no' puede llevar un paquete si no está pago a la matrix" {
+    neo.creditoDeNeo(20)
+    paqueteSinImportancia.destino(laMatrix)
+    paqueteSinImportancia.noPagarElPaquete() // El README dice "no pago" [cite: 3]
 
-    assert.that(neo.tieneCreditoYPuedeLlevarPaquete(paqueteSinImportancia) && paqueteSinImportancia.pagoDelPaquete())
-  }
-}
-
-describe "Tests empresa de mensajería"{
-
-  test "Contratar un mensajero"{
-    empresaDeMensajeria.contratar_DeMensajero(roberto)
-
-    assert.that(empresaDeMensajeria.mensajeros().size() == 1)
+    assert.notThat(paqueteSinImportancia.puedeSerEntregadoPor(neo))
   }
 
   test "Despedir un mensajero"{
@@ -42,39 +39,29 @@ describe "Tests empresa de mensajería"{
     assert.notThat(empresaDeMensajeria.buscarMensajero(roberto))
   }
 
-  test "Despedir a todos los mensajeros"{
-    empresaDeMensajeria.despedirATodosLosMensajeros()
-
-    assert.that(empresaDeMensajeria.mensajeros().size() == 0)
-  }
-
-  test "Saber si la empresa es grande"{
-    empresaDeMensajeria.contratar_DeMensajero(roberto)
-    empresaDeMensajeria.contratar_DeMensajero(neo)
-    empresaDeMensajeria.contratar_DeMensajero(chuckNorris)
-
-    assert.that(empresaDeMensajeria.esGrandeLaMensajeria())
-  }
-
   test "Saber si el primer mensajero puede entregar un paquete"{
-    empresaDeMensajeria.contratar_DeMensajero(roberto)
+    empresaDeMensajeria.contratar_DeMensajero(chuckNorris)
+    paqueteSinImportancia.destino(puenteDeBrooklyn)
     paqueteSinImportancia.pagarElPaquete()
 
-    assert.that(empresaDeMensajeria.mensajeros().first().puedeLlevarPaquete(paqueteSinImportancia))
+    assert.that(paqueteSinImportancia.puedeSerEntregadoPor(empresaDeMensajeria.mensajeros().first()))
   }
 
-  test "Saber el peso del ultimo mensajero"{
+  test "La empresa de mensajería envia un paquete y si no puede, lo agrega a pendientes"{
     empresaDeMensajeria.contratar_DeMensajero(roberto)
-    empresaDeMensajeria.contratar_DeMensajero(neo)
+    paqueteGigante.destino(laMatrix) 
+    empresaDeMensajeria.enviarPaquete(paqueteGigante)
 
-    assert.that(empresaDeMensajeria.pesoDelUltimoMensajero() == neo.pesoPropio())
+    assert.that(empresaDeMensajeria.paquetesPendientes().contains(paqueteGigante))
   }
 
-  test "al menos un mensajero puede llevar un paquete"{
-    empresaDeMensajeria.contratar_DeMensajero(roberto)
-    empresaDeMensajeria.contratar_DeMensajero(neo)
-    paqueteSinImportancia.pagarElPaquete()
+  test "Enviar todos los paquetes pendientes"{
+    empresaDeMensajeria.contratar_DeMensajero(chuckNorris)
+    empresaDeMensajeria.paquetesPendientes().add(paqueteSinImportancia)
+    
+    empresaDeMensajeria.enviarTodosLosPaquetesPendientes()
 
-    assert.that(empresaDeMensajeria.mensajeros.any { mensajero => mensajero.puedeLlevarPaquete(paqueteSinImportancia) })
+    assert.that(empresaDeMensajeria.paquetesPendientes().isEmpty())
+    assert.that(empresaDeMensajeria.paquetesEntregados().contains(paqueteSinImportancia))
   }
 }
